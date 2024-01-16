@@ -1,0 +1,89 @@
+:root {
+    --primary-color: rgb(0, 86, 27);
+    --bg-color: rgb(225, 235, 225);
+}
+
+.background{
+    position: absolute;
+    top : 0;
+    background-color: rgb(0,0,0,0.3);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail_container{
+    background-color: white;
+    margin: 10%;
+    padding: 50px;
+    border-radius: 50px;
+}
+
+.detail_header{
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    position: relative;
+}
+.header2{
+    justify-content: space-between;
+}
+
+.detail_img{
+    width: 100px;
+    height: 100px;
+    border-radius: 50px;
+    object-fit: cover;
+
+}
+
+.detail_title{
+    margin-left: 20px;
+    font-size: x-large;
+}
+
+.detail_close{
+    position: absolute;
+    top: 0;
+    right: 0;
+    color:black;
+    width: 10px;
+}
+
+.water{
+    display: flex;
+    align-items: center;
+}
+
+.water_drop{
+    width: 50px;
+    margin:0
+}
+
+.asso{
+    display: flex;
+    align-items: center;
+}
+
+.subplant{
+    width: 100px;  
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.subplant:hover{
+    background-color: var(--bg-color) ;
+    cursor: pointer;
+}
+
+.likes_img{
+    width: 50px;
+    height: 50px;
+    border-radius: 50px;
+    object-fit: cover;
+
+}

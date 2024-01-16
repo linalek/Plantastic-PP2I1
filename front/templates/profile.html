@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block body %}
+<form class="fcenter_c" action="/profile" method="post">
+    <h1>Mon profil</h1>
+    <input oninput="this.value = this.value.toUpperCase()" autofocus autocomplete="off" type="text" name="last_name"id="last_name" value="{{ last_name }}">
+    <input oninput="this.value = this.value[0].toUpperCase() + this.value.slice(1)" autocomplete="off"type="text" name="first_name" id="first_name" value="{{ first_name }}">
+    <input oninput="this.value = this.value.toLowerCase()" autocomplete="off" type="email" name="email"id="email" value="{{ email }}">
+    <input readonly autocomplete="off" type="text" name="login" id="login" value="{{ login }}">
+    <div class="password">
+        <input autocomplete="off" type="password" name="password" id="password" value="{{ password }}">
+        <img id="password-img" src="front/static/img/hide.png" alt="Password icon" onclick="handlePwdVisible()">
+    </div>
+    <button>Valider</button>
+    <a href="{{ url_for('front.delete_account') }}">
+        <button class='red' type="button" onclick="">Supprimer mon compte</button>
+    </a>
+    <span {% if not message_visibility %}style="visibility: hidden;" {% endif %} class="error">{{ message }}</span>
+</form>
+<script src="{{ url_for('front.static', filename='script/profile.js') }}"></script>
+{% endblock body %}

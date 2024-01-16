@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/4.0.0/fabric.min.js"></script>
+    <title>Plantastic</title>
+    <link rel="stylesheet" href="{{ url_for('front.static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('front.static', filename='css/detail.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('front.static', filename='css/menu.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('front.static', filename='css/selected.css') }}" />
+    <link rel="shortcut icon" href="{{ url_for('front.static', filename='img/favicon.ico') }}" type="image/x-icon" />
+</head>
+
+<body>
+    <header class="falign">
+        <a class="falign logo" href="/"><img src="{{ url_for('front.static', filename='img/plant.png') }}" alt="wheat icon" />Plantastic</a>
+
+        <div class="falign right">
+            {% if 'login' not in session %}
+                {% if url_rule == 'login' %}
+                <a href="{{ url_for('front.register') }}">
+                    <button>S'inscrire</button>
+                </a>
+                {% elif url_rule == 'register' %}
+                <a href="{{ url_for('front.login') }}">
+                    <button>Se connecter</button>
+                </a>
+                {% else %}
+                <a href="{{ url_for('front.login') }}">
+                    <button>Se connecter</button>
+                </a>
+                <a href="{{ url_for('front.register') }}">
+                    <button>S'inscrire</button>
+                </a>
+                {% endif %}
+            {% else %}
+                <span>Connecté.e en tant que {{ session['login'] }}</span>
+                <a href="{{ url_for('front.profile') }}">
+                    <button>Profil</button>
+                </a>
+                <a href="{{ url_for('front.logout') }}">
+                    <button>Se déconnecter</button>
+                </a>
+            {% endif %}
+        </div>
+    </header>
+
+    {% block body %} {% endblock %}
+
+    <footer class="fcenter">GIRAUD Lucine - LEKBOURI Lina - SALHI Amine - VANRULLEN Lancelot | &#169 2023-2024
+        TelecomNancy
+    </footer>
+</body>
+
+
+</html>

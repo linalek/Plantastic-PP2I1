@@ -1,0 +1,57 @@
+{% extends "index.html" %}
+{% block detail %}
+<div class="background">
+    <div class="detail_container">
+        <div class="detail_header header2">
+            <div class="detail_header">
+                <img class="detail_img" src="{{ url_for('front.static', filename=p['image'].split('/static/')[1] )}}"/>
+                <p class="detail_title">{{ p['name'] }}</p>
+            </div>
+            <a class="detail_close" href="/"><img class="search_icon" src="{{ url_for('front.static', filename='img/close.png')}}"></a>
+        </div>
+        {% if p.dislikes|length == 20 %}
+        <p>Il est généralement préférable de les cultiver séparément pour éviter les interactions négatives.</p>
+        {% else %}
+        <div class="asso">
+             <p class="subtitle">Associations intérressantes : </p>
+            {% for i in p['likes'] %}
+                <div class="subplant" onclick="detail('{{i| int}}')">
+                    <img class="likes_img" src="{{ url_for('front.static', filename=data[i | int]['image'].split('/static/')[1] )}}"/>
+                    <p>{{data[i |int]['name']}}</p>
+                </div>    
+            {% endfor %}
+        </div>
+        <div class="asso">
+            <p class="subtitle">Associations à éviter : </p>
+                {% for i in p['dislikes'] %}
+                    <div class="subplant" onclick="detail('{{i| int}}')">
+                        <img class="likes_img" src="{{ url_for('front.static', filename=data[i | int]['image'].split('/static/')[1] )}}"/>    
+                        <p>{{data[i |int]['name']}}</p>
+                    </div>    
+                {% endfor %}
+        </div>
+        {% endif %}
+        <div class="water">
+            <p class="subtitle">Quantité d'eau : </p>
+            {% for i in range(p['water_quantity']) %}
+                <img class="water_drop" src="{{ url_for('front.static', filename='img/water.png')}}"/>
+            {% endfor %}
+            {% for i in range(3 - p['water_quantity']) %}
+                <img class="water_drop" src="{{ url_for('front.static', filename='img/water-grey.png')}}"/>
+            {% endfor %}
+        </div>
+        <div class="asso">
+            <p>Période de plantation : {{p['planting_period']}}</p>
+        </div>
+            
+    </div>    
+</div>
+
+<script>
+    document.addEventListener('keyup', function(e) {
+        if (e.key === 'Escape') {
+            window.location.href = '/'; // Redirection vers la route '/'
+        }
+    });
+</script>
+{% endblock detail %}

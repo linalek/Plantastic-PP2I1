@@ -1,0 +1,153 @@
+:root {
+    --primary-color: rgb(0, 86, 27);
+    --bg-color: rgb(225, 235, 225);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Trebuchet MS', sans-serif;
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color)
+}
+
+header,
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    height: 70px;
+}
+
+header {
+    justify-content: space-between;
+    padding: 10px 30px;
+}
+
+header a.logo {
+    gap: 10px;
+}
+
+header img {
+    width: 40px;
+}
+
+header button {
+    color: var(--primary-color);
+    background-color: var(--bg-color);
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+button:hover {
+    cursor: pointer;
+}
+
+.error {
+    color: red;
+    margin: 5px 0;
+}
+
+.falign {
+    display: flex;
+    align-items: center;
+}
+
+.fcenter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fcenter_c {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.tcenter {
+    text-align: center;
+}
+
+.right {
+    justify-content: right;
+    gap: 10px;
+}
+
+.menu-polygon {
+    display: flex;
+    justify-content: center;
+    margin: 0 10px
+}
+
+.polygon {
+    margin: 20px 40px;
+    gap: 20px;
+}
+
+.button_polygon {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.buttons {
+    position: relative;
+}
+
+#plant-button {
+    position: absolute;
+    left: 330px;
+    top: 0; /* Ajustez cette valeur en fonction de votre mise en page spécifique */
+}
+
+.password {
+    position: relative;
+}
+
+.password img {
+    width: 20px;
+    position: absolute;
+    cursor: pointer;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.red {
+    background-color: red;
+}
+
+form {
+    margin: 20px 40px;
+    gap: 20px
+}
+
+form input {
+    width: 300px;
+}
+
+.title_polygon{
+    display: flex   ;
+	flex-direction: column;
+    align-items: center;
+    gap:0
+}

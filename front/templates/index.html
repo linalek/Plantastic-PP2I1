@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block body %}
+<div class="menu-polygon">
+    <div class="menu_container">
+        <div class="search_bar">
+            <input id="search" type="text" placeholder="Rechercher une plante" oninput="search()" onchange="search()" />
+            {% if 'login' in session %}
+                {% if is_heart_button_activate %}
+                    <img class="favorite_icon" id="favorites_list" src="../front/static/img/heart-solid-red.png" onclick="changeImage('favorites_list', 'heart-bold.png'); isFavoriteButtonActivate();" />
+                {% else %}
+                    <img class="favorite_icon" id="favorites_list" src="../front/static/img/heart-bold.png" onclick="changeImage('favorites_list', 'heart-bold.png'); isFavoriteButtonActivate();" />
+                {% endif %}
+            {% endif %}
+            <img class="search_icon" src="../front/static/img/search.png" onclick="search()" />
+            <img class="search_icon" src="../front/static/img/close.png" onclick="clean_search()" />
+        </div>
+
+        <div id="items_container" class="items_container">
+            {% for plant_id, plant in data.items() %}
+                {% if not 'login' in session or (is_heart_button_activate and plant_id in user_favorites_plants) or not is_heart_button_activate%}
+                <div class="item" id="plant_{{ plant_id }}" >
+                    <div  onclick="select('{{plant_id}}')">
+                        <div class="item_title_container">
+                            <p class="item_title">{{ plant.name }}</p>
+                        </div>
+                        <img class="item_image" src="{{ '../front' + plant.image }}" alt="{{ plant.name }}">    
+                    </div>
+                    {% if 'login' in session %}
+                        <div class="heart">
+                            {% if plant_id | int in user_favorites_plants %}
+                                <img class="heart_img" id="heart_{{ plant_id }}" src="../front/static/img/heart-solid-red.png" onclick="handleItemFavorite('heart_{{ plant_id }}', 'heart-outline.png')">
+                            {% else %}
+                                <img class="heart_img" id="heart_{{ plant_id }}" src="../front/static/img/heart-outline.png" onclick="handleItemFavorite('heart_{{ plant_id }}', 'heart-outline.png')">
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                    <div class="info" onclick="detail('{{plant_id}}')" onmouseover="changeImage('info_{{plant_id}}', 'info_yellow.png')" onmouseout="changeImage('info_{{plant_id}}', 'info.png')">
+                        <img class="info_img" id="info_{{plant_id}}" src="../front/static/img/info.png"/>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="polygon fcenter_c">
+        <div class="title_polygon">
+            <h1>Esquissez le contour de votre zone de culture</h1>
+            <h2>(unité : cm)</h2>
+        </div>
+
+        <canvas id="canvas" width="801" height="601"></canvas>
+        <div class="buttons">
+            <div class="button_polygon">
+                <button onclick="getPolygon()">Valider</button>
+                <button onclick="resetGrid()">Réinitialiser</button>
+            </div>
+            <button id='plant-button' onclick="runAlgo()" data-plant="{{session.selected}}">Lancer</button>
+        </div>
+    </div>
+
+    <div class="selected_plants">
+        <h2 class="selected_title">Vos plantes sélectionnées (<span id="number">{{session.selected |length}}</span>)</h2>
+        <div class="selected_inner">
+            {% if 'selected' in session  and session['selected'] != []%}
+                {% for plant_id in session['selected'] %}
+                <div class="selected_plant">
+                    <img class="selected_img" src="{{ '../front' + data[plant_id].image }}" alt="{{ data[plant_id].name }}" >
+                    <p class="selected_name">{{ data[plant_id].name }}</p>
+                    <input type="number" id="input_{{plant_id}}" class="quantity-field" value="1" min="1"/>
+                    <img class="selected_info" src="../front/static/img/info_black.png" onclick="detail('{{plant_id}}')" />
+                    <img class="selected_undo" src="../front/static/img/close.png" onclick="unselect('{{plant_id}}')" />
+                </div>
+                {% endfor %}
+            {% else %}
+            <p>Aucune plante séléctionnée</p>
+            {% endif %}
+
+        </div>
+
+        
+    </div>
+
+</div>
+{% block detail %} {% endblock %}
+
+<script src="{{ url_for('front.static', filename='script/menu.js') }}"></script>
+<script src="{{ url_for('front.static', filename='script/polygon.js') }}"></script>
+
+<script>
+
+</script>
+{% endblock %}

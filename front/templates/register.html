@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block body %}
+<form class="fcenter_c" action="/register" method="post">
+    <h1>Inscription</h1>
+    <input oninput="this.value = this.value.toUpperCase()" autofocus autocomplete="off" type="text" name="last_name"id="last_name" placeholder="Entrez votre nom">
+    <input oninput="this.value = this.value[0].toUpperCase() + this.value.slice(1)" autocomplete="off"type="text" name="first_name" id="first_name" placeholder="Entrez votre prénom">
+    <input oninput="this.value = this.value.toLowerCase()" autocomplete="off" type="email" name="email"id="email" placeholder="Entrez votre email">
+    <input autocomplete="off" type="text" name="login" id="login" placeholder="Entrez votre identifiant">
+    <input autocomplete="off" type="password" name="password" id="password"placeholder="Entrez votre mot de passe">
+    <button>S'inscrire</button>
+    <span {% if not message_visibility %}style="visibility: hidden;" {% endif %} class="error">{{ message }}</span>
+</form>
+{% endblock body %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block body %}
+<form class="fcenter_c" action="/login" method="post">
+        <h1>Connexion</h1>
+        <input autofocus autocomplete="off" type="text" name="login" id="login" placeholder="Entrez votre identifiant">
+        <input autocomplete="off" type="password" name="password" id="password" placeholder="Entrez votre mot de passe">
+        <button>Se connecter</button>
+        <span {% if not message_visibility %} style="visibility: hidden;" {% endif %} class="error">{{ message }}</span>
+</form>
+{% endblock %}
